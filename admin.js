@@ -561,13 +561,22 @@
       return `<option value=""${!isPreset ? " selected" : ""}>-- Custom URL / Uploaded Image --</option>${opts}`;
     }
 
-    function createImageControlHtml(prefixId, label, currentVal) {
+    function createImageControlHtml(prefixId, label, currentVal, currentMobileVal = "") {
       const safeVal = currentVal || "images/daily-cotton.jpg";
+      const safeMobileVal = currentMobileVal || "";
+      const mobilePreviewSrc = safeMobileVal || safeVal;
       return `
         <div class="field" data-img-control="${prefixId}">
-          <label for="${prefixId}-url" class="field__label">${label}</label>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
-            <img id="${prefixId}-prev" src="${safeVal}" alt="${label}" style="width:48px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <label for="${prefixId}-url" class="field__label" style="margin:0;">${label}</label>
+            <div style="display:inline-flex;gap:4px;">
+              <button type="button" class="cms-page-pill is-active" data-img-tab-btn="${prefixId}" data-mode="desktop" style="padding:3px 10px;font-size:0.72rem;">Desktop</button>
+              <button type="button" class="cms-page-pill" data-img-tab-btn="${prefixId}" data-mode="mobile" style="padding:3px 10px;font-size:0.72rem;">Mobile View${safeMobileVal ? " &#10003;" : ""}</button>
+            </div>
+          </div>
+
+          <div data-img-pane="${prefixId}" data-mode="desktop" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
+            <img id="${prefixId}-prev" src="${safeVal}" alt="${label} desktop" style="width:48px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
             <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
               <select id="${prefixId}-preset" class="field__select">${buildPresetOptions(safeVal)}</select>
               <div class="cms-img-upload-row">
@@ -576,24 +585,77 @@
               </div>
             </div>
           </div>
+
+          <div data-img-pane="${prefixId}" data-mode="mobile" style="display:none;gap:8px;align-items:center;margin-bottom:4px;background:var(--bg-ivory);padding:8px;border-radius:var(--radius-sm);border:1px dashed var(--border-sand);">
+            <img id="${prefixId}-m-prev" src="${mobilePreviewSrc}" alt="${label} mobile" style="width:48px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <select id="${prefixId}-m-preset" class="field__select" style="flex:1;">
+                  <option value=""${!safeMobileVal ? " selected" : ""}>-- Same as Desktop --</option>
+                  ${STUDIO_IMAGE_PRESETS.map((p) => `<option value="${p.value}"${p.value === safeMobileVal ? " selected" : ""}>${p.label}</option>`).join("")}
+                </select>
+                <button type="button" id="${prefixId}-m-clear" class="admin-mini-btn">Clear</button>
+              </div>
+              <div class="cms-img-upload-row">
+                <input type="text" id="${prefixId}-m-url" class="field__input" placeholder="Mobile URL (&lt; 768px, optional)" style="flex:1;" />
+                <input type="file" id="${prefixId}-m-file" accept="image/*" style="font-size:0.75rem;max-width:145px;" />
+              </div>
+            </div>
+          </div>
         </div>
       `;
     }
 
-    function wireImageControl(prefixId, initialVal, maxWidth = 1000) {
+    function switchImageControlMode(prefixId, mode) {
+      const btns = document.querySelectorAll(`[data-img-tab-btn="${prefixId}"]`);
+      const panes = document.querySelectorAll(`[data-img-pane="${prefixId}"]`);
+      btns.forEach((b) => b.classList.toggle("is-active", b.dataset.mode === mode));
+      panes.forEach((p) => {
+        p.style.display = p.dataset.mode === mode ? "flex" : "none";
+      });
+    }
+
+    function wireImageControl(prefixId, initialVal, maxWidth = 1000, initialMobileVal = "") {
       const presetEl = document.getElementById(`${prefixId}-preset`);
       const urlEl = document.getElementById(`${prefixId}-url`);
       const fileEl = document.getElementById(`${prefixId}-file`);
       const prevEl = document.getElementById(`${prefixId}-prev`);
+
+      const mPresetEl = document.getElementById(`${prefixId}-m-preset`);
+      const mUrlEl = document.getElementById(`${prefixId}-m-url`);
+      const mFileEl = document.getElementById(`${prefixId}-m-file`);
+      const mPrevEl = document.getElementById(`${prefixId}-m-prev`);
+      const mClearBtn = document.getElementById(`${prefixId}-m-clear`);
+      const mobileBtn = document.querySelector(`[data-img-tab-btn="${prefixId}"][data-mode="mobile"]`);
+
       if (!urlEl || !prevEl) return;
       urlEl.value = initialVal || "";
       prevEl.src = initialVal || "images/daily-cotton.jpg";
+
+      const refreshMobileUi = () => {
+        if (!mUrlEl || !mPrevEl) return;
+        const mVal = mUrlEl.value.trim();
+        mPrevEl.src = mVal || urlEl.value.trim() || "images/daily-cotton.jpg";
+        if (mobileBtn) {
+          mobileBtn.innerHTML = mVal ? "Mobile View &#10003;" : "Mobile View";
+        }
+      };
+
+      if (mUrlEl) {
+        mUrlEl.value = initialMobileVal || "";
+        refreshMobileUi();
+      }
+
+      document.querySelectorAll(`[data-img-tab-btn="${prefixId}"]`).forEach((b) => {
+        b.addEventListener("click", () => switchImageControlMode(prefixId, b.dataset.mode));
+      });
 
       if (presetEl) {
         presetEl.addEventListener("change", () => {
           if (!presetEl.value) return;
           urlEl.value = presetEl.value;
           prevEl.src = presetEl.value;
+          refreshMobileUi();
         });
       }
       urlEl.addEventListener("input", () => {
@@ -603,6 +665,7 @@
           const match = STUDIO_IMAGE_PRESETS.some((p) => p.value === val);
           presetEl.value = match ? val : "";
         }
+        refreshMobileUi();
       });
       if (fileEl) {
         fileEl.addEventListener("change", async () => {
@@ -616,10 +679,57 @@
               urlEl.value = compressed;
               prevEl.src = compressed;
               if (presetEl) presetEl.value = "";
-              showToast("Image ready! Click 'Save Page Changes' to publish.");
+              refreshMobileUi();
+              showToast("Desktop image ready! Click 'Save Page Changes' to publish.");
             }
           } catch {
             showToast("Could not read this image file.");
+          }
+        });
+      }
+
+      if (mPresetEl && mUrlEl) {
+        mPresetEl.addEventListener("change", () => {
+          mUrlEl.value = mPresetEl.value;
+          if (mFileEl) mFileEl.value = "";
+          refreshMobileUi();
+        });
+      }
+      if (mUrlEl) {
+        mUrlEl.addEventListener("input", () => {
+          const val = mUrlEl.value.trim();
+          if (mPresetEl) {
+            const match = STUDIO_IMAGE_PRESETS.some((p) => p.value === val);
+            mPresetEl.value = match ? val : "";
+          }
+          refreshMobileUi();
+        });
+      }
+      if (mClearBtn && mUrlEl) {
+        mClearBtn.addEventListener("click", () => {
+          mUrlEl.value = "";
+          if (mPresetEl) mPresetEl.value = "";
+          if (mFileEl) mFileEl.value = "";
+          refreshMobileUi();
+        });
+      }
+      if (mFileEl && mUrlEl) {
+        mFileEl.addEventListener("change", async () => {
+          const file = mFileEl.files && mFileEl.files[0];
+          if (!file) return;
+          try {
+            const mobileMaxW = Math.min(640, maxWidth);
+            const compressed = typeof compressImageFile === "function"
+              ? await compressImageFile(file, mobileMaxW, 0.8)
+              : "";
+            if (compressed) {
+              mUrlEl.value = compressed;
+              if (mPresetEl) mPresetEl.value = "";
+              refreshMobileUi();
+              showToast("Mobile view image ready! Click 'Save Page Changes' to publish.");
+            }
+          } catch {
+            showToast("Could not read this mobile image file.");
           }
         });
       }
@@ -664,7 +774,17 @@
               "images/gold-aline.jpg",
               "images/plus-size-plum.jpg"
             ];
+        const instaMobileList = Array.isArray(h.instaMobileImages) && h.instaMobileImages.length === 6
+          ? h.instaMobileImages
+          : ["", "", "", "", "", ""];
         pageFieldsEl.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--bg-ivory);border:1px solid var(--border-sand);border-radius:var(--radius-sm);margin-bottom:14px;">
+            <span style="font-size:0.84rem;font-weight:600;color:var(--maroon);">Image Viewport Mode:</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="cms-page-pill is-active" data-home-view-mode="desktop">Desktop Images</button>
+              <button type="button" class="cms-page-pill" data-home-view-mode="mobile">Mobile View Images (&lt; 768px)</button>
+            </div>
+          </div>
           <div class="cms-sub-section">
             <h3 class="cms-sub-section__title">Hero Banner</h3>
             <div class="form-grid form-grid--2">
@@ -672,7 +792,7 @@
               ${createFieldHtml("pf-h-title", "Hero Headline", "")}
               ${createFieldHtml("pf-h-cta", "Button Text", "")}
               ${createFieldHtml("pf-h-link", "Button Link", "")}
-              <div style="grid-column:1 / -1;">${createImageControlHtml("pf-h-img", "Hero Banner Image", h.heroImage)}</div>
+              <div style="grid-column:1 / -1;">${createImageControlHtml("pf-h-img", "Hero Banner Image", h.heroImage, h.heroMobileImage)}</div>
               <div style="grid-column:1 / -1;">${createFieldHtml("pf-h-sub", "Hero Subtitle", "", "textarea")}</div>
             </div>
           </div>
@@ -695,7 +815,7 @@
               ${createFieldHtml("pf-ow-title", "Offer Banner Title", "")}
               ${createFieldHtml("pf-ow-code", "Offer Promo Code", "")}
               ${createFieldHtml("pf-ow-cta", "Offer Button Text", "")}
-              <div style="grid-column:1 / -1;">${createImageControlHtml("pf-ow-img", "Offer of the Week Image", h.offerImage)}</div>
+              <div style="grid-column:1 / -1;">${createImageControlHtml("pf-ow-img", "Offer of the Week Image", h.offerImage, h.offerMobileImage)}</div>
               <div style="grid-column:1 / -1;">${createFieldHtml("pf-ow-text", "Offer Description", "", "textarea")}</div>
               ${createFieldHtml("pf-nl-title", "Newsletter Title", "")}
               ${createFieldHtml("pf-nl-sub", "Newsletter Subtitle", "")}
@@ -704,7 +824,7 @@
           <div class="cms-sub-section">
             <h3 class="cms-sub-section__title">Instagram Lookbook Grid (6 Photos)</h3>
             <div id="pf-insta-grid" class="form-grid form-grid--2">
-              ${instaList.map((imgSrc, idx) => createImageControlHtml(`pf-ig-img-${idx}`, `Lookbook Tile ${idx + 1}`, imgSrc)).join("")}
+              ${instaList.map((imgSrc, idx) => createImageControlHtml(`pf-ig-img-${idx}`, `Lookbook Tile ${idx + 1}`, imgSrc, instaMobileList[idx])).join("")}
             </div>
           </div>
         `;
@@ -727,9 +847,9 @@
         document.getElementById("pf-nl-title").value = h.newsletterTitle;
         document.getElementById("pf-nl-sub").value = h.newsletterSubtitle;
 
-        wireImageControl("pf-h-img", h.heroImage, 1200);
-        wireImageControl("pf-ow-img", h.offerImage || "images/chikankari-set.jpg", 900);
-        instaList.forEach((imgSrc, idx) => wireImageControl(`pf-ig-img-${idx}`, imgSrc, 640));
+        wireImageControl("pf-h-img", h.heroImage, 1200, h.heroMobileImage);
+        wireImageControl("pf-ow-img", h.offerImage || "images/chikankari-set.jpg", 900, h.offerMobileImage);
+        instaList.forEach((imgSrc, idx) => wireImageControl(`pf-ig-img-${idx}`, imgSrc, 640, instaMobileList[idx]));
 
         const cardsWrap = document.getElementById("pf-cat-cards");
         h.categoryCards.forEach((c, idx) => {
@@ -738,12 +858,23 @@
           box.innerHTML = `
             <div class="field" style="margin-bottom:8px;"><label class="field__label">Card ${idx + 1} Title</label><input type="text" class="field__input" data-cc-idx="${idx}" data-cc-k="name" /></div>
             <div class="field" style="margin-bottom:8px;"><label class="field__label">Card ${idx + 1} Sublabel</label><input type="text" class="field__input" data-cc-idx="${idx}" data-cc-k="meta" /></div>
-            ${createImageControlHtml(`pf-cc-img-${idx}`, `Card ${idx + 1} Image`, c.image)}
+            ${createImageControlHtml(`pf-cc-img-${idx}`, `Card ${idx + 1} Image`, c.image, c.mobileImage)}
           `;
           box.querySelector('[data-cc-k="name"]').value = c.name;
           box.querySelector('[data-cc-k="meta"]').value = c.meta;
           cardsWrap.appendChild(box);
-          wireImageControl(`pf-cc-img-${idx}`, c.image, 720);
+          wireImageControl(`pf-cc-img-${idx}`, c.image, 720, c.mobileImage);
+        });
+
+        const homeModeBtns = Array.from(document.querySelectorAll("[data-home-view-mode]"));
+        homeModeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mode = btn.dataset.homeViewMode;
+            homeModeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+            document.querySelectorAll("[data-img-control]").forEach((ctrl) => {
+              switchImageControlMode(ctrl.dataset.imgControl, mode);
+            });
+          });
         });
       } else if (activeCmsPageKey === "category") {
         pageFieldsEl.innerHTML = `<div class="form-grid form-grid--2">${createFieldHtml("pf-cat-title", "All Kurtis Heading", "")}${createFieldHtml("pf-cat-sub", "Default Subtitle", "")}</div>`;
@@ -869,6 +1000,8 @@
         h.heroCtaLink = document.getElementById("pf-h-link").value.trim();
         const heroImgInput = document.getElementById("pf-h-img-url");
         if (heroImgInput && heroImgInput.value.trim()) h.heroImage = heroImgInput.value.trim();
+        const heroMobileImgInput = document.getElementById("pf-h-img-m-url");
+        h.heroMobileImage = heroMobileImgInput ? heroMobileImgInput.value.trim() : "";
         h.heroSubtitle = document.getElementById("pf-h-sub").value.trim();
         h.categoriesTitle = document.getElementById("pf-c-title").value.trim();
         h.categoriesSubtitle = document.getElementById("pf-c-sub").value.trim();
@@ -882,6 +1015,8 @@
         h.offerCtaText = document.getElementById("pf-ow-cta").value.trim();
         const owImgInput = document.getElementById("pf-ow-img-url");
         if (owImgInput && owImgInput.value.trim()) h.offerImage = owImgInput.value.trim();
+        const owMobileImgInput = document.getElementById("pf-ow-img-m-url");
+        h.offerMobileImage = owMobileImgInput ? owMobileImgInput.value.trim() : "";
         h.offerText = document.getElementById("pf-ow-text").value.trim();
         h.newsletterTitle = document.getElementById("pf-nl-title").value.trim();
         h.newsletterSubtitle = document.getElementById("pf-nl-sub").value.trim();
@@ -894,11 +1029,17 @@
         h.categoryCards.forEach((c, i) => {
           const cardImgInput = document.getElementById(`pf-cc-img-${i}-url`);
           if (cardImgInput && cardImgInput.value.trim()) c.image = cardImgInput.value.trim();
+          const cardMobInput = document.getElementById(`pf-cc-img-${i}-m-url`);
+          c.mobileImage = cardMobInput ? cardMobInput.value.trim() : "";
         });
         h.instaImages = Array.from({ length: 6 }, (_, i) => {
           const igInput = document.getElementById(`pf-ig-img-${i}-url`);
           const fallback = (h.instaImages && h.instaImages[i]) || "images/daily-cotton.jpg";
           return igInput && igInput.value.trim() ? igInput.value.trim() : fallback;
+        });
+        h.instaMobileImages = Array.from({ length: 6 }, (_, i) => {
+          const igMobInput = document.getElementById(`pf-ig-img-${i}-m-url`);
+          return igMobInput ? igMobInput.value.trim() : "";
         });
       } else if (activeCmsPageKey === "category") {
         cms.pages.category.titleAll = document.getElementById("pf-cat-title").value.trim();
@@ -982,6 +1123,11 @@
     const apImageCustom = document.getElementById("ap-image-custom");
     const apImageFile = document.getElementById("ap-image-file");
     const apImagePreview = document.getElementById("ap-image-preview");
+    const apMobileImage = document.getElementById("ap-mobile-image");
+    const apMobileImageCustom = document.getElementById("ap-mobile-image-custom");
+    const apMobileImageFile = document.getElementById("ap-mobile-image-file");
+    const apMobileImagePreview = document.getElementById("ap-mobile-image-preview");
+    const apMobileClearBtn = document.getElementById("ap-mobile-clear");
     const apPrice = document.getElementById("ap-price");
     const apMrp = document.getElementById("ap-mrp");
     const apFabric = document.getElementById("ap-fabric");
@@ -991,8 +1137,13 @@
     const apSizeBoxes = Array.from(document.querySelectorAll("#ap-sizes-wrap input[type='checkbox']"));
 
     function syncProductImagePreview() {
-      if (!apImagePreview) return;
-      apImagePreview.src = apImageCustom.value.trim() || apImage.value || "images/daily-cotton.jpg";
+      const desktopSrc = apImageCustom.value.trim() || apImage.value || "images/daily-cotton.jpg";
+      if (apImagePreview) {
+        apImagePreview.src = desktopSrc;
+      }
+      if (apMobileImagePreview && apMobileImageCustom && apMobileImage) {
+        apMobileImagePreview.src = apMobileImageCustom.value.trim() || apMobileImage.value || desktopSrc;
+      }
     }
 
     CATEGORIES.forEach((cat) => {
@@ -1033,6 +1184,47 @@
       }
     });
 
+    if (apMobileImage) {
+      apMobileImage.addEventListener("change", () => {
+        if (apMobileImageCustom) apMobileImageCustom.value = "";
+        if (apMobileImageFile) apMobileImageFile.value = "";
+        syncProductImagePreview();
+      });
+    }
+
+    if (apMobileImageCustom) {
+      apMobileImageCustom.addEventListener("input", syncProductImagePreview);
+    }
+
+    if (apMobileClearBtn) {
+      apMobileClearBtn.addEventListener("click", () => {
+        if (apMobileImage) apMobileImage.value = "";
+        if (apMobileImageCustom) apMobileImageCustom.value = "";
+        if (apMobileImageFile) apMobileImageFile.value = "";
+        syncProductImagePreview();
+      });
+    }
+
+    if (apMobileImageFile) {
+      apMobileImageFile.addEventListener("change", async () => {
+        const file = apMobileImageFile.files && apMobileImageFile.files[0];
+        if (!file) return;
+        try {
+          const compressed = typeof compressImageFile === "function"
+            ? await compressImageFile(file, 640, 0.8)
+            : "";
+          if (compressed && apMobileImageCustom) {
+            apMobileImageCustom.value = compressed;
+            if (apMobileImage) apMobileImage.value = "";
+            syncProductImagePreview();
+            showToast("Mobile image ready! Click 'Save Kurti'.");
+          }
+        } catch {
+          showToast("Could not read this mobile image file.");
+        }
+      });
+    }
+
     function renderProductsTable() {
       const query = (prodSearch.value || "").trim().toLowerCase();
       const cat = prodCatFilter.value;
@@ -1055,7 +1247,7 @@
               <img src="${p.image}" alt="${p.name}" />
               <div>
                 <strong>${p.name}</strong>
-                <div class="checkout-mini-row__meta">${p.fabric} &bull; ${p.colour}</div>
+                <div class="checkout-mini-row__meta">${p.fabric} &bull; ${p.colour}${p.mobileImage ? " &bull; Mobile photo set" : ""}</div>
               </div>
             </div>
           </td>
@@ -1095,6 +1287,13 @@
       apImage.value = isPreset ? existing.image : "images/daily-cotton.jpg";
       apImageCustom.value = existing && !isPreset ? existing.image : "";
       apImageFile.value = "";
+      if (apMobileImage && apMobileImageCustom) {
+        const mobVal = existing && existing.mobileImage ? existing.mobileImage : "";
+        const isMobPreset = mobVal && Array.from(apMobileImage.options).some((o) => o.value === mobVal);
+        apMobileImage.value = isMobPreset ? mobVal : "";
+        apMobileImageCustom.value = mobVal && !isMobPreset ? mobVal : "";
+        if (apMobileImageFile) apMobileImageFile.value = "";
+      }
       apPrice.value = existing ? existing.price : 1499;
       apMrp.value = existing ? existing.mrp : 1899;
       apFabric.value = existing ? existing.fabric : "100% Pure Cotton";
@@ -1136,6 +1335,9 @@
       }
 
       const chosenImg = apImageCustom.value.trim() || apImage.value;
+      const chosenMobileImg = apMobileImageCustom && apMobileImageCustom.value.trim()
+        ? apMobileImageCustom.value.trim()
+        : (apMobileImage ? apMobileImage.value : "");
       const payload = {
         id: apId.value || `sitara-custom-${Date.now()}`,
         name,
@@ -1152,6 +1354,7 @@
         popularity: 90,
         newestRank: 1,
         image: chosenImg,
+        mobileImage: chosenMobileImg,
         badge: apBadge.value.trim(),
         stock: Math.max(0, Number(apStock.value) || 0),
         homeRow: apHomeRow.value || null

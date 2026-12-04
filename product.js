@@ -9,6 +9,7 @@
     formatRupees,
     getDiscountPercent,
     createProductCard,
+    resolveResponsiveImage,
     addToCart,
     toggleWishlist,
     showToast,
@@ -58,16 +59,19 @@
   };
 
   const altPool = CATEGORY_ALT_IMAGES[product.category] || ["images/hero-sitara.jpg"];
+  const primaryImage = resolveResponsiveImage
+    ? resolveResponsiveImage(product.image, product.mobileImage)
+    : product.image;
   const galleryItems = [
-    { src: product.image, label: "Front view", isDetail: false },
-    { src: product.image, label: "Fabric & embroidery detail", isDetail: true },
-    { src: altPool.find((src) => src !== product.image) || "images/hero-sitara.jpg", label: "Alternate drape", isDetail: false },
-    { src: "images/chikankari-set.jpg" === product.image ? "images/kurti-set-maroon.jpg" : "images/hero-sitara.jpg", label: "Studio styling", isDetail: false }
+    { src: primaryImage, label: "Front view", isDetail: false },
+    { src: primaryImage, label: "Fabric & embroidery detail", isDetail: true },
+    { src: altPool.find((src) => src !== primaryImage) || "images/hero-sitara.jpg", label: "Alternate drape", isDetail: false },
+    { src: "images/chikankari-set.jpg" === primaryImage ? "images/kurti-set-maroon.jpg" : "images/hero-sitara.jpg", label: "Studio styling", isDetail: false }
   ];
 
   // Curated colour variants
   const colourOptions = [
-    { name: product.colour, hex: product.colourHex, image: product.image },
+    { name: product.colour, hex: product.colourHex, image: primaryImage },
     {
       name: product.colour === "Deep Maroon" ? "Antique Gold" : "Deep Maroon",
       hex: product.colour === "Deep Maroon" ? "#C99E48" : "#5A1824",

@@ -1290,14 +1290,15 @@
         heroCtaText: "Shop Now",
         heroCtaLink: "#new-arrivals",
         heroImage: "images/hero-sitara.jpg",
+        heroMobileImage: "",
         categoriesTitle: "Shop by Category",
         categoriesSubtitle: "Five signature silhouettes designed for everyday grace, celebratory evenings, and effortless comfort.",
         categoryCards: [
-          { name: "Daily / Casual Wear Kurtis", meta: "Pure Cotton & Modal \u2192", image: "images/daily-cotton.jpg", href: "category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" },
-          { name: "Anarkali & A-line Kurtis", meta: "Flared Mulmul & Kalidar \u2192", image: "images/anarkali-mulmul.jpg", href: "category.html?category=Anarkali%20%26%20A-line%20Kurtis" },
-          { name: "Kurti Sets (Kurti + Pant + Dupatta)", meta: "3-Piece Ensembles \u2192", image: "images/kurti-set-maroon.jpg", href: "category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" },
-          { name: "Party / Festive Wear", meta: "Velvet, Organza & Zari \u2192", image: "images/party-velvet.jpg", href: "category.html?category=Party%20%2F%20Festive%20Wear" },
-          { name: "Plus Size Kurtis", meta: "Flattering Fits up to XXL \u2192", image: "images/plus-size-plum.jpg", href: "category.html?category=Plus%20Size%20Kurtis" }
+          { name: "Daily / Casual Wear Kurtis", meta: "Pure Cotton & Modal \u2192", image: "images/daily-cotton.jpg", mobileImage: "", href: "category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" },
+          { name: "Anarkali & A-line Kurtis", meta: "Flared Mulmul & Kalidar \u2192", image: "images/anarkali-mulmul.jpg", mobileImage: "", href: "category.html?category=Anarkali%20%26%20A-line%20Kurtis" },
+          { name: "Kurti Sets (Kurti + Pant + Dupatta)", meta: "3-Piece Ensembles \u2192", image: "images/kurti-set-maroon.jpg", mobileImage: "", href: "category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" },
+          { name: "Party / Festive Wear", meta: "Velvet, Organza & Zari \u2192", image: "images/party-velvet.jpg", mobileImage: "", href: "category.html?category=Party%20%2F%20Festive%20Wear" },
+          { name: "Plus Size Kurtis", meta: "Flattering Fits up to XXL \u2192", image: "images/plus-size-plum.jpg", mobileImage: "", href: "category.html?category=Plus%20Size%20Kurtis" }
         ],
         newArrivalsTitle: "New Arrivals",
         newArrivalsSubtitle: "Handcrafted silhouettes newly added in sizes S to XXL.",
@@ -1309,6 +1310,7 @@
         offerCtaText: "Shop Kurti Sets",
         offerCode: "SITARA25",
         offerImage: "images/chikankari-set.jpg",
+        offerMobileImage: "",
         instaImages: [
           "images/daily-cotton.jpg",
           "images/anarkali-mulmul.jpg",
@@ -1317,6 +1319,7 @@
           "images/gold-aline.jpg",
           "images/plus-size-plum.jpg"
         ],
+        instaMobileImages: ["", "", "", "", "", ""],
         reviewsTitle: "Customer Reviews",
         newsletterTitle: "Unlock \u20B9300 Off Your First Kurti Order",
         newsletterSubtitle: "Get early access to festive drops, restock alerts, and private offers on Email or WhatsApp."
@@ -1437,6 +1440,15 @@
     SHIPPING_FEE = Number(activeCms.commerce.shippingFee) || 79;
   }
 
+  const MOBILE_VIEW_QUERY = window.matchMedia ? window.matchMedia("(max-width: 767px)") : null;
+
+  function resolveResponsiveImage(desktopSrc, mobileSrc) {
+    if (mobileSrc && MOBILE_VIEW_QUERY && MOBILE_VIEW_QUERY.matches) {
+      return mobileSrc;
+    }
+    return desktopSrc;
+  }
+
   function applyCmsToCurrentPage(force = false) {
     const cms = loadCms();
     const path = (window.location.pathname || "").toLowerCase();
@@ -1518,7 +1530,7 @@
         heroBtn.textContent = h.heroCtaText;
         heroBtn.setAttribute("href", h.heroCtaLink || "#new-arrivals");
       }
-      if (heroImg && h.heroImage) heroImg.src = h.heroImage;
+      if (heroImg && h.heroImage) heroImg.src = resolveResponsiveImage(h.heroImage, h.heroMobileImage);
 
       const catTitle = document.getElementById("categories-heading");
       const catSub = document.querySelector("#categories .section__subtitle");
@@ -1535,7 +1547,7 @@
           const imgEl = card.querySelector("img");
           if (nameEl) nameEl.textContent = c.name;
           if (metaEl) metaEl.textContent = c.meta;
-          if (imgEl && c.image) imgEl.src = c.image;
+          if (imgEl && c.image) imgEl.src = resolveResponsiveImage(c.image, c.mobileImage);
           if (c.href) card.setAttribute("href", c.href);
         });
       }
@@ -1560,7 +1572,7 @@
       if (owHead) owHead.textContent = h.offerTitle;
       if (owText) owText.textContent = h.offerText;
       if (owBtn) owBtn.textContent = h.offerCtaText;
-      if (owImg && h.offerImage) owImg.src = h.offerImage;
+      if (owImg && h.offerImage) owImg.src = resolveResponsiveImage(h.offerImage, h.offerMobileImage);
       if (owCopy && h.offerCode) {
         owCopy.dataset.code = h.offerCode;
         owCopy.textContent = `Code: ${h.offerCode} \u2022 Copy`;
@@ -1569,7 +1581,10 @@
       const instaImgs = document.querySelectorAll("#instagram .insta-tile img");
       if (Array.isArray(h.instaImages)) {
         instaImgs.forEach((imgEl, i) => {
-          if (h.instaImages[i]) imgEl.src = h.instaImages[i];
+          if (h.instaImages[i]) {
+            const mSrc = Array.isArray(h.instaMobileImages) ? h.instaMobileImages[i] : "";
+            imgEl.src = resolveResponsiveImage(h.instaImages[i], mSrc);
+          }
         });
       }
 
@@ -1867,7 +1882,7 @@
     imgLink.setAttribute("aria-label", `View ${product.name}`);
 
     const img = document.createElement("img");
-    img.src = product.image;
+    img.src = resolveResponsiveImage(product.image, product.mobileImage);
     img.alt = `${product.name} in ${product.colour}`;
     img.width = 720;
     img.height = 964;
@@ -2257,6 +2272,7 @@
     applyCmsToCurrentPage,
     reloadProductsFromStorage,
     compressImageFile,
+    resolveResponsiveImage,
     SITARA_ANALYTICS,
     trackAnalyticsEvent,
     FREE_SHIPPING_THRESHOLD,
@@ -2699,6 +2715,13 @@
       applyAdminBannersToSlider();
     }
   });
+
+  if (MOBILE_VIEW_QUERY && typeof MOBILE_VIEW_QUERY.addEventListener === "function") {
+    MOBILE_VIEW_QUERY.addEventListener("change", () => {
+      applyCmsToCurrentPage(true);
+      renderHomeProductRows();
+    });
+  }
 
   // =========================================================
   // 5. Offer of the Week Promo Copy

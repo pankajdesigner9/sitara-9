@@ -443,11 +443,34 @@
             </select>
           </div>
           <div class="field">
-            <label for="ap-image-custom" class="field__label">Or Paste Custom Image URL / Upload</label>
+            <label for="ap-image-custom" class="field__label">Desktop Custom URL / Upload</label>
             <div class="cms-img-upload-row" style="align-items:center;">
-              <img id="ap-image-preview" src="images/daily-cotton.jpg" alt="Product preview" style="width:44px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
+              <img id="ap-image-preview" src="images/daily-cotton.jpg" alt="Product desktop preview" style="width:44px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
               <input type="text" id="ap-image-custom" class="field__input" placeholder="https://... or upload" style="flex:1;" />
               <input type="file" id="ap-image-file" accept="image/*" style="font-size:0.75rem;max-width:150px;" />
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;background:var(--bg-ivory);border:1px dashed var(--border-sand);border-radius:var(--radius-sm);padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <label for="ap-mobile-image-custom" class="field__label" style="margin:0;">Mobile View Image (Optional &mdash; &lt; 768px screens)</label>
+              <button type="button" id="ap-mobile-clear" class="admin-mini-btn">Use Desktop Image</button>
+            </div>
+            <div class="cms-img-upload-row" style="align-items:center;">
+              <img id="ap-mobile-image-preview" src="images/daily-cotton.jpg" alt="Product mobile preview" style="width:44px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
+              <select id="ap-mobile-image" class="field__select" style="flex:1;min-width:160px;">
+                <option value="">-- Same as Desktop --</option>
+                <option value="images/daily-cotton.jpg">Daily Cotton Photo</option>
+                <option value="images/ivory-slub.jpg">Ivory Slub Photo</option>
+                <option value="images/anarkali-mulmul.jpg">Anarkali Mulmul Photo</option>
+                <option value="images/gold-aline.jpg">Antique Gold A-Line Photo</option>
+                <option value="images/kurti-set-maroon.jpg">Maroon Kurti Set Photo</option>
+                <option value="images/chikankari-set.jpg">Chikankari Set Photo</option>
+                <option value="images/party-velvet.jpg">Party Velvet Photo</option>
+                <option value="images/champagne-organza.jpg">Champagne Organza Photo</option>
+                <option value="images/plus-size-plum.jpg">Plus Size Plum Photo</option>
+              </select>
+              <input type="text" id="ap-mobile-image-custom" class="field__input" placeholder="Mobile URL or upload (optional)" style="flex:1;min-width:160px;" />
+              <input type="file" id="ap-mobile-image-file" accept="image/*" style="font-size:0.75rem;max-width:150px;" />
             </div>
           </div>
           <div class="field">
