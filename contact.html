@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5a1824" />
+  <title>Sitara — Contact Us</title>
+  <meta name="description" content="Contact Sitara Ethnic Wear India via form, WhatsApp (+91 98765 43210), or visit our Jaipur C-Scheme studio for sizing, order, and return assistance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-chrome" id="site-chrome">
+    <section class="offer-slider" id="offer-slider" aria-roledescription="carousel" aria-label="Promotional offers">
+      <div class="offer-slider__inner">
+        <button type="button" class="offer-slider__arrow offer-slider__arrow--prev" id="offer-prev" aria-label="Previous offer"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <div class="offer-slider__viewport">
+          <div class="offer-slider__track" id="offer-track" aria-live="polite">
+            <div class="offer-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4"><span class="offer-slide__tag">Limited Time</span><span class="offer-slide__text">Flat 20% off on 3-Piece Kurti Sets</span><a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" class="offer-slide__cta">Shop Now</a></div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><span class="offer-slide__tag">Pan-India</span><span class="offer-slide__text">Free shipping across India above &#8377;999</span><a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" class="offer-slide__cta">Explore</a></div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><span class="offer-slide__tag">Festive Sale</span><span class="offer-slide__text">Festive Sale &mdash; Up to 30% off Party Kurtis</span><a href="category.html?category=Party%20%2F%20Festive%20Wear" class="offer-slide__cta">View Edit</a></div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><span class="offer-slide__tag">Inclusive Sizing</span><span class="offer-slide__text">Sizes S to XXL in Breathable Mulmul &amp; Cotton</span><a href="category.html?category=Plus%20Size%20Kurtis" class="offer-slide__cta">Discover</a></div>
+          </div>
+        </div>
+        <button type="button" class="offer-slider__arrow offer-slider__arrow--next" id="offer-next" aria-label="Next offer"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg></button>
+      </div>
+      <div class="offer-slider__dots" role="tablist" aria-label="Choose offer slide">
+        <button type="button" class="offer-dot is-active" role="tab" aria-selected="true" aria-label="Show offer 1" data-slide="0"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 2" data-slide="1"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 3" data-slide="2"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 4" data-slide="3"></button>
+      </div>
+    </section>
+
+    <div class="main-header">
+      <div class="main-header__container">
+        <div class="header-search" id="header-search">
+          <form class="search-form" role="search" id="search-form" autocomplete="off">
+            <span class="search-form__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg></span>
+            <input type="search" id="search-input" class="search-form__input" placeholder="Search kurtis, fabrics, colours..." aria-label="Search kurtis" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" />
+            <button type="button" id="search-clear" class="search-form__clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Kurti suggestions" hidden></div>
+        </div>
+        <div class="header-logo">
+          <a href="index.html" class="brand-mark" aria-label="Sitara Home">
+            <svg class="brand-mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.35 9.65L22 12L14.35 14.35L12 22L9.65 14.35L2 12L9.65 9.65L12 2Z" /></svg>
+            <span class="brand-mark__text">Sitara</span>
+          </a>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="action-btn" id="account-btn" aria-label="Account" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg><span class="action-btn__label">Account</span></button>
+          <button type="button" class="action-btn" id="wishlist-btn" aria-label="Wishlist" title="Wishlist"><span class="action-btn__icon-wrap"><svg viewBox="0 0 24 24"><path d="M12 20.4l-1.35-1.22C5.4 14.42 2 11.34 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.84-3.4 6.92-8.65 11.69L12 20.4z" /></svg><span class="count-badge count-badge--gold" id="wishlist-badge" hidden>0</span></span><span class="action-btn__label">Wishlist</span></button>
+          <button type="button" class="action-btn action-btn--cart" id="cart-btn" aria-label="Shopping cart, 0 items" title="Cart"><span class="action-btn__icon-wrap"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg><span class="count-badge" id="cart-badge">0</span></span><span class="action-btn__label">Cart</span></button>
+          <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle category menu" aria-controls="category-nav" aria-expanded="false"><svg class="hamburger-btn__open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg><svg class="hamburger-btn__close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="category-nav" id="category-nav" aria-label="Kurti categories">
+      <div class="category-nav__container">
+        <ul class="category-list" id="category-list">
+          <li class="category-list__item"><a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" class="category-link">Daily / Casual Wear Kurtis</a></li>
+          <li class="category-list__item"><a href="category.html?category=Anarkali%20%26%20A-line%20Kurtis" class="category-link">Anarkali &amp; A-line Kurtis</a></li>
+          <li class="category-list__item"><a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" class="category-link">Kurti Sets</a></li>
+          <li class="category-list__item"><a href="category.html?category=Party%20%2F%20Festive%20Wear" class="category-link category-link--accent">Party / Festive Wear</a></li>
+          <li class="category-list__item"><a href="category.html?category=Plus%20Size%20Kurtis" class="category-link">Plus Size Kurtis</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="site-main">
+    <section class="info-hero">
+      <div class="container">
+        <div class="info-hero__inner">
+          <nav class="breadcrumb" style="justify-content:center;" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span>Contact Us</span>
+          </nav>
+          <p class="section__eyebrow">We&rsquo;re Here to Help</p>
+          <h1 class="section__title">Contact Sitara</h1>
+          <p class="section__subtitle">
+            Questions about sizing, orders, bridal/festive styling, or returns? Reach out below or message our stylists directly on WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="checkout-panel">
+            <h2 class="checkout-panel__title">Send Us a Message</h2>
+            <p class="checkout-panel__sub">Our Jaipur care team responds within 4 business hours.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="c-name" class="field__label">Full Name *</label>
+                  <input type="text" id="c-name" class="field__input" placeholder="Ananya Sharma" />
+                  <span class="field__error" id="err-c-name"></span>
+                </div>
+                <div class="field">
+                  <label for="c-phone" class="field__label">Phone / WhatsApp *</label>
+                  <input type="tel" id="c-phone" class="field__input" inputmode="numeric" maxlength="10" placeholder="9876543210" />
+                  <span class="field__error" id="err-c-phone"></span>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-top:6px;">
+                <div class="field">
+                  <label for="c-email" class="field__label">Email Address *</label>
+                  <input type="email" id="c-email" class="field__input" placeholder="you@example.com" />
+                  <span class="field__error" id="err-c-email"></span>
+                </div>
+                <div class="field">
+                  <label for="c-topic" class="field__label">Topic</label>
+                  <select id="c-topic" class="field__select">
+                    <option value="Order & Tracking">Order &amp; Tracking</option>
+                    <option value="Size & Fit Help">Size &amp; Fit Help (S to XXL)</option>
+                    <option value="Return / Exchange">Return or Exchange</option>
+                    <option value="Bulk / Festive Gifting">Bulk &amp; Festive Gifting</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-message" class="field__label">Message *</label>
+                  <textarea id="c-message" class="field__textarea" placeholder="Share your Order ID or question..."></textarea>
+                  <span class="field__error" id="err-c-message"></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="margin-top:12px;">Send Message</button>
+              <p class="coupon-feedback" id="contact-success" hidden aria-live="polite" style="margin-top:12px;"></p>
+            </form>
+          </div>
+
+          <aside class="contact-side-card">
+            <div>
+              <p class="section__eyebrow">Instant Assistance</p>
+              <h3 class="summary-card__title" style="margin-bottom:8px;">Chat on WhatsApp</h3>
+              <p class="section__subtitle" style="margin-bottom:14px;">
+                Get quick photos, bust/waist measurements, or live tracking updates directly from our studio stylists.
+              </p>
+              <a
+                href="https://wa.me/919876543210?text=Namaste%20Sitara!%20I%20have%20a%20question%20about%20a%20kurti."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                style="width:100%;background:#1e7e4b;border-color:#1e7e4b;"
+              >
+                Message on WhatsApp (+91 98765 43210)
+              </a>
+            </div>
+
+            <div style="padding-top:16px;border-top:1px solid var(--border-sand);">
+              <div class="confirm-meta-item__label">Sitara Flagship Atelier &amp; Office</div>
+              <p style="margin:6px 0 0;font-size:0.9rem;line-height:1.6;color:var(--ink-primary);">
+                <strong>Sitara Ethnic Wear Pvt. Ltd.</strong><br />
+                Plot 42, Johari Courtyard, C-Scheme,<br />
+                Jaipur, Rajasthan &ndash; 302001, India
+              </p>
+              <p style="margin:10px 0 0;font-size:0.84rem;color:var(--ink-muted);">
+                <strong>Email:</strong> care@sitara.in<br />
+                <strong>Phone:</strong> +91 141 402 8890<br />
+                <strong>Hours:</strong> Mon&ndash;Sat, 10:00 AM &ndash; 7:00 PM IST
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid footer-grid--4">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Sitara Home">
+            <svg class="brand-mark__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.35 9.65L22 12L14.35 14.35L12 22L9.65 14.35L2 12L9.65 9.65L12 2Z" /></svg>
+            <span class="brand-mark__text">Sitara</span>
+          </a>
+          <p class="footer-brand__copy">Modern Indian kurtis woven in breathable natural fabrics, tailored in sizes S to XXL.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" /></svg></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 16.5L11 11m0 0a2.5 2.5 0 1 1 4.5 1.5c0 1.8-1.3 2.5-2.5 2.5-.8 0-1.5-.4-1.8-.9" /></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3" /><polygon points="10,9 16,12 10,15" /></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis">Daily / Casual Wear Kurtis</a></li>
+            <li><a href="category.html?category=Anarkali%20%26%20A-line%20Kurtis">Anarkali &amp; A-line Kurtis</a></li>
+            <li><a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)">Kurti Sets (Kurti + Pant + Dupatta)</a></li>
+            <li><a href="category.html?category=Party%20%2F%20Festive%20Wear">Party / Festive Wear</a></li>
+            <li><a href="category.html?category=Plus%20Size%20Kurtis">Plus Size Kurtis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Policies</h3>
+          <ul class="footer-links">
+            <li><a href="shipping-policy.html">Shipping Policy</a></li>
+            <li><a href="return-policy.html">Return &amp; Refund Policy</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sitara Ethnic Wear India. All rights reserved.</span>
+        <div class="footer-payments" aria-label="Accepted payment methods">
+          <span class="pay-badge">UPI</span><span class="pay-badge">VISA</span><span class="pay-badge">Mastercard</span><span class="pay-badge">RuPay</span><span class="pay-badge">Net Banking</span><span class="pay-badge">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sitara-toast" id="sitara-toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById("contact-form");
+      if (!form) return;
+      const cName = document.getElementById("c-name");
+      const cPhone = document.getElementById("c-phone");
+      const cEmail = document.getElementById("c-email");
+      const cMessage = document.getElementById("c-message");
+      const successEl = document.getElementById("contact-success");
+
+      const setErr = (el, id, msg) => {
+        el.setAttribute("aria-invalid", msg ? "true" : "false");
+        document.getElementById(id).textContent = msg || "";
+      };
+
+      [[cName, "err-c-name"], [cPhone, "err-c-phone"], [cEmail, "err-c-email"], [cMessage, "err-c-message"]].forEach(([el, id]) => {
+        el.addEventListener("input", () => setErr(el, id, ""));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let bad = false;
+        if (cName.value.trim().length < 2) { setErr(cName, "err-c-name", "Please enter your name."); bad = true; }
+        const digits = cPhone.value.replace(/\D/g, "");
+        if (!/^[6-9]\d{9}$/.test(digits)) { setErr(cPhone, "err-c-phone", "Enter valid 10-digit mobile."); bad = true; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cEmail.value.trim())) { setErr(cEmail, "err-c-email", "Enter valid email address."); bad = true; }
+        if (cMessage.value.trim().length < 8) { setErr(cMessage, "err-c-message", "Please write at least 8 characters."); bad = true; }
+        if (bad) return;
+
+        successEl.hidden = false;
+        successEl.textContent = `Thank you, ${cName.value.trim()}! Ticket #SIT-CARE-${Math.floor(1000 + Math.random() * 9000)} created. We\u2019ll reply shortly.`;
+        form.reset();
+        if (window.SitaraStore) window.SitaraStore.showToast("Message sent to Sitara Care!");
+      });
+    })();
+  </script>
+</body>
+</html>

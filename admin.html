@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#421019" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Sitara — Unified Store Admin &amp; CMS Panel</title>
+  <meta name="description" content="Sitara single-login admin panel to edit header, menus, all pages, products, orders, returns, and offers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar__inner">
+      <div class="admin-brand">
+        <a href="index.html" class="brand-mark" style="color:#ffffff;" aria-label="Sitara Storefront">
+          <svg class="brand-mark__star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L14.35 9.65L22 12L14.35 14.35L12 22L9.65 14.35L2 12L9.65 9.65L12 2Z" />
+          </svg>
+          <span class="brand-mark__text">Sitara</span>
+        </a>
+        <span class="admin-brand__badge">Master Admin</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn--gold" style="min-height:36px;padding:0 14px;font-size:0.78rem;">
+          View Site &nearr;
+        </a>
+        <button type="button" id="admin-logout-btn" class="btn btn--outline" style="min-height:36px;padding:0 14px;font-size:0.78rem;border-color:rgba(230,207,160,0.5);color:#ffffff;" hidden>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single Login Gate -->
+  <section class="admin-login-wrap" id="admin-login-screen">
+    <div class="admin-login-card">
+      <div class="admin-login-card__head">
+        <p class="section__eyebrow">Store Owner Access</p>
+        <h1 class="section__title" style="font-size:2rem;margin-bottom:6px;">Admin Panel Login</h1>
+        <p class="section__subtitle">
+          Sign in once to edit menus, header, footer, all pages, products, orders &amp; offers.
+        </p>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="login-username" class="field__label">Username</label>
+            <input type="text" id="login-username" class="field__input" autocomplete="username" placeholder="admin" />
+          </div>
+          <div class="field">
+            <label for="login-password" class="field__label">Password</label>
+            <input type="password" id="login-password" class="field__input" autocomplete="current-password" placeholder="Enter password" />
+          </div>
+        </div>
+        <p class="field__error" id="login-error" style="margin:8px 0 0;" aria-live="polite"></p>
+        <button type="submit" class="btn btn--primary summary-checkout-btn">
+          Unlock Admin Panel
+        </button>
+      </form>
+
+      <div class="admin-demo-box">
+        Default Login &mdash; Username: <strong>admin</strong> &bull; Password: <strong>sitara@2026</strong><br />
+        (You can change these inside <em>Admin Login &amp; Backup</em>)
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Workspace -->
+  <main class="admin-shell" id="admin-app" hidden>
+    <div class="container">
+      <div class="admin-layout">
+        <!-- Admin Sidebar Navigation -->
+        <nav class="admin-nav" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-nav__btn is-active" data-admin-tab="dashboard" role="tab" aria-selected="true">
+            Dashboard
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="header" role="tab" aria-selected="false">
+            Header, Menu &amp; Footer
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="pages" role="tab" aria-selected="false">
+            Edit All Pages
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="products" role="tab" aria-selected="false">
+            Products
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="orders" role="tab" aria-selected="false">
+            Orders <span class="count-badge" id="admin-orders-alert-badge" style="position:static;margin-left:4px;" hidden>0</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="returns" role="tab" aria-selected="false">
+            Returns &amp; Refunds
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="marketing" role="tab" aria-selected="false">
+            Coupons &amp; Sliders
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="customers" role="tab" aria-selected="false">
+            Customers
+          </button>
+          <button type="button" class="admin-nav__btn" data-admin-tab="settings" role="tab" aria-selected="false">
+            Admin Login &amp; Backup
+          </button>
+        </nav>
+
+        <!-- Admin Content Panels -->
+        <div>
+          <!-- 1. DASHBOARD OVERVIEW -->
+          <section class="admin-panel" id="admin-tab-dashboard">
+            <div class="admin-alerts-panel" id="admin-alerts-panel" hidden>
+              <div class="admin-card__head" style="margin-bottom:10px;">
+                <h2 class="admin-card__title" style="font-size:1.3rem;">Order &amp; Inventory Alerts (<span id="admin-alerts-count">0</span>)</h2>
+              </div>
+              <div class="admin-alert-list" id="admin-alerts-list"></div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-card__label">Today&rsquo;s Orders</div>
+                <div class="kpi-card__value" id="kpi-orders">0</div>
+                <div class="kpi-card__sub" id="kpi-orders-sub">Active orders in queue</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-card__label">Today&rsquo;s Sales</div>
+                <div class="kpi-card__value" id="kpi-sales">&#8377;0</div>
+                <div class="kpi-card__sub">Gross revenue incl. GST</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-card__label">Low-Stock Alerts</div>
+                <div class="kpi-card__value" id="kpi-low-stock">0</div>
+                <div class="kpi-card__sub">Kurtis with &le; 5 units</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-card__label">Open Returns</div>
+                <div class="kpi-card__value" id="kpi-returns">0</div>
+                <div class="kpi-card__sub">Pending pickup / refund</div>
+              </div>
+            </div>
+
+            <div class="admin-two-col">
+              <div class="admin-card">
+                <div class="admin-card__head"><h2 class="admin-card__title">Top Products</h2></div>
+                <div id="dash-top-products" class="checkout-items-mini" style="max-height:none;margin-bottom:0;border-bottom:none;padding-bottom:0;"></div>
+              </div>
+              <div class="admin-card">
+                <div class="admin-card__head"><h2 class="admin-card__title">Low-Stock Alerts</h2></div>
+                <div id="dash-low-stock" class="checkout-items-mini" style="max-height:none;margin-bottom:0;border-bottom:none;padding-bottom:0;"></div>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Automated Customer Messages (WhatsApp &amp; Email)</h2>
+                <span class="order-return-note">Auto-triggered on Order, Tracking, Delivery &amp; +3 Days Review</span>
+              </div>
+              <div id="admin-messages-feed" class="msg-feed-list"></div>
+            </div>
+          </section>
+
+          <!-- 2. HEADER, NAVIGATION MENU & FOOTER EDITOR -->
+          <section class="admin-panel" id="admin-tab-header" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Header &amp; Floating WhatsApp Settings</h2>
+              </div>
+              <form id="cms-header-form" class="form-grid form-grid--2" novalidate>
+                <div class="field">
+                  <label for="cms-brand-name" class="field__label">Logo / Brand Name</label>
+                  <input type="text" id="cms-brand-name" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-search-ph" class="field__label">Search Bar Placeholder</label>
+                  <input type="text" id="cms-search-ph" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-wa-num" class="field__label">WhatsApp Number (with 91)</label>
+                  <input type="text" id="cms-wa-num" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-wa-greet" class="field__label">WhatsApp Chat Greeting</label>
+                  <input type="text" id="cms-wa-greet" class="field__input" />
+                </div>
+                <div style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:18px;">
+                  <label class="filter-check"><input type="checkbox" id="cms-show-slider" /><span>Show Top Offer Slider</span></label>
+                  <label class="filter-check"><input type="checkbox" id="cms-show-account" /><span>Show Account Icon</span></label>
+                  <label class="filter-check"><input type="checkbox" id="cms-show-wishlist" /><span>Show Wishlist Icon</span></label>
+                  <label class="filter-check"><input type="checkbox" id="cms-wa-enabled" /><span>Show Floating WhatsApp Button</span></label>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="btn btn--primary">Save Header Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Navigation Menu Links (All Pages)</h2>
+                <button type="button" class="btn btn--outline" id="cms-add-menu-btn">+ Add Menu Link</button>
+              </div>
+              <p class="section__subtitle" style="margin-bottom:14px;">
+                Rename menu tabs, change where they link, reorder them, or add new links across the entire site.
+              </p>
+              <div id="cms-menu-list"></div>
+              <button type="button" class="btn btn--primary" id="cms-save-menu-btn">Save Navigation Menu</button>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Footer &amp; Social Links (All Pages)</h2>
+              </div>
+              <form id="cms-footer-form" class="form-grid form-grid--2" novalidate>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label for="cms-ft-tagline" class="field__label">Footer Brand Tagline</label>
+                  <textarea id="cms-ft-tagline" class="field__textarea" style="min-height:68px;"></textarea>
+                </div>
+                <div class="field">
+                  <label for="cms-ft-copy" class="field__label">Copyright Text</label>
+                  <input type="text" id="cms-ft-copy" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-ft-ig" class="field__label">Instagram URL</label>
+                  <input type="url" id="cms-ft-ig" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-ft-fb" class="field__label">Facebook URL</label>
+                  <input type="url" id="cms-ft-fb" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-ft-pin" class="field__label">Pinterest URL</label>
+                  <input type="url" id="cms-ft-pin" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cms-ft-yt" class="field__label">YouTube URL</label>
+                  <input type="url" id="cms-ft-yt" class="field__input" />
+                </div>
+                <div style="display:flex;align-items:center;">
+                  <label class="filter-check"><input type="checkbox" id="cms-ft-payments" /><span>Show Payment Badges</span></label>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="btn btn--primary">Save Footer Settings</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 3. ALL PAGES CONTENT EDITOR -->
+          <section class="admin-panel" id="admin-tab-pages" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Edit Any Page Content</h2>
+                <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline" id="cms-preview-page-link" style="min-height:36px;padding:0 14px;font-size:0.78rem;">
+                  Preview Page &nearr;
+                </a>
+              </div>
+
+              <div class="cms-page-selector" id="cms-page-pills" role="tablist" aria-label="Select page to edit"></div>
+              <form id="cms-page-form" novalidate>
+                <div id="cms-page-fields"></div>
+                <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="submit" class="btn btn--primary">Save Page Changes</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- 4. PRODUCTS MANAGEMENT -->
+          <section class="admin-panel" id="admin-tab-products" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Kurtis Inventory (<span id="admin-prod-count">0</span>)</h2>
+                <button type="button" class="btn btn--primary" id="admin-add-prod-btn">+ Add Kurti</button>
+              </div>
+              <div class="form-grid form-grid--2" style="margin-bottom:16px;">
+                <input type="search" id="admin-prod-search" class="field__input" placeholder="Search products by name or fabric..." aria-label="Search admin products" />
+                <select id="admin-prod-cat-filter" class="field__select" aria-label="Filter by category"><option value="All">All 5 Categories</option></select>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Sizes</th><th>Stock</th><th>Actions</th></tr></thead>
+                  <tbody id="admin-products-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. ORDERS MANAGEMENT -->
+          <section class="admin-panel" id="admin-tab-orders" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Orders &amp; Dispatch</h2>
+                <select id="admin-order-status-filter" class="field__select" style="width:auto;min-width:190px;" aria-label="Filter orders by status">
+                  <option value="All">All Statuses</option>
+                  <option value="Needs confirmation">Needs confirmation (COD)</option>
+                  <option value="Placed">Placed</option>
+                  <option value="Packed">Packed</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Status Action &amp; Print</th></tr></thead>
+                  <tbody id="admin-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. RETURNS & REFUNDS -->
+          <section class="admin-panel" id="admin-tab-returns" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Returns &amp; Refunds</h2>
+                <span class="order-return-note">7-day return &amp; size exchange policy</span>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Request ID</th><th>Order &amp; Customer</th><th>Type &amp; Reason</th><th>Refund / Value</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="admin-returns-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. COUPONS & SLIDERS -->
+          <section class="admin-panel" id="admin-tab-marketing" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head"><h2 class="admin-card__title">Coupons &amp; Offers</h2></div>
+              <form id="admin-coupon-form" class="form-grid form-grid--2" style="margin-bottom:18px;" novalidate>
+                <div class="field"><label for="ac-code" class="field__label">Coupon Code *</label><input type="text" id="ac-code" class="field__input" placeholder="DIWALI20" style="text-transform:uppercase;" /></div>
+                <div class="field"><label for="ac-type" class="field__label">Discount Type</label><select id="ac-type" class="field__select"><option value="percent">Percentage (%)</option><option value="flat">Flat Amount (&#8377;)</option></select></div>
+                <div class="field"><label for="ac-value" class="field__label">Discount Value *</label><input type="number" id="ac-value" class="field__input" min="1" placeholder="20" /></div>
+                <div class="field"><label for="ac-min" class="field__label">Minimum Order (&#8377;)</label><input type="number" id="ac-min" class="field__input" min="0" value="0" /></div>
+                <div style="grid-column:1 / -1;"><button type="submit" class="btn btn--primary">+ Save Coupon</button></div>
+              </form>
+              <div class="admin-table-wrap">
+                <table class="admin-table"><thead><tr><th>Code</th><th>Offer</th><th>Min Bag</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-coupons-tbody"></tbody></table>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Homepage Offer Slider Banners</h2>
+                <button type="button" class="btn btn--outline" id="admin-reset-banners">Reset Defaults</button>
+              </div>
+              <form id="admin-banners-form">
+                <div id="admin-banners-list" class="form-grid form-grid--2"></div>
+                <button type="submit" class="btn btn--primary" style="margin-top:16px;">Save &amp; Publish Slider Banners</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- 8. CUSTOMERS -->
+          <section class="admin-panel" id="admin-tab-customers" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Customers Directory</h2>
+                <input type="search" id="admin-cust-search" class="field__input" style="max-width:260px;" placeholder="Search name, city, or phone..." aria-label="Search customers" />
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table"><thead><tr><th>Customer</th><th>Mobile &amp; Email</th><th>City</th><th>Orders</th><th>Total Spend</th></tr></thead><tbody id="admin-customers-tbody"></tbody></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9. ADMIN LOGIN & SITE BACKUP -->
+          <section class="admin-panel" id="admin-tab-settings" hidden>
+            <div class="admin-card">
+              <div class="admin-card__head"><h2 class="admin-card__title">Change Admin Username &amp; Password</h2></div>
+              <form id="admin-creds-form" class="form-grid form-grid--2" novalidate>
+                <div class="field">
+                  <label for="cred-user" class="field__label">Admin Username *</label>
+                  <input type="text" id="cred-user" class="field__input" />
+                </div>
+                <div class="field">
+                  <label for="cred-pass" class="field__label">New Password *</label>
+                  <input type="password" id="cred-pass" class="field__input" placeholder="At least 6 characters" />
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <button type="submit" class="btn btn--primary">Update Admin Credentials</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head"><h2 class="admin-card__title">Backup &amp; Reset Site Content</h2></div>
+              <p class="section__subtitle" style="margin-bottom:14px;">
+                Export all page edits, menus, header, footer, products, and coupons as a JSON backup, or restore default Sitara pages.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="btn btn--outline" id="admin-export-json">Download Site Backup (JSON)</button>
+                <button type="button" class="btn btn--outline" id="admin-reset-cms" style="border-color:#a62639;color:#a62639;">Reset All Pages &amp; Menus to Default</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="sitara-modal" id="admin-prod-modal" role="dialog" aria-modal="true" aria-labelledby="ap-modal-title" hidden>
+    <div class="sitara-modal__dialog">
+      <div class="sitara-modal__head">
+        <h2 class="sitara-modal__title" id="ap-modal-title">Add Kurti</h2>
+        <button type="button" class="filters-drawer__close" id="ap-close-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="admin-prod-form" novalidate>
+        <input type="hidden" id="ap-id" />
+        <div class="form-grid form-grid--2">
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="ap-name" class="field__label">Kurti Name *</label>
+            <input type="text" id="ap-name" class="field__input" placeholder="Gulbahar Chanderi Kurti" />
+          </div>
+          <div class="field">
+            <label for="ap-category" class="field__label">Category *</label>
+            <select id="ap-category" class="field__select"></select>
+          </div>
+          <div class="field">
+            <label for="ap-home-row" class="field__label">Home Page Section</label>
+            <select id="ap-home-row" class="field__select">
+              <option value="new-arrival">New Arrivals</option>
+              <option value="bestseller">Bestsellers</option>
+              <option value="">Category Page Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ap-image" class="field__label">Studio Photo Preset</label>
+            <select id="ap-image" class="field__select">
+              <option value="images/daily-cotton.jpg">Daily Cotton Photo</option>
+              <option value="images/ivory-slub.jpg">Ivory Slub Photo</option>
+              <option value="images/anarkali-mulmul.jpg">Anarkali Mulmul Photo</option>
+              <option value="images/gold-aline.jpg">Antique Gold A-Line Photo</option>
+              <option value="images/kurti-set-maroon.jpg">Maroon Kurti Set Photo</option>
+              <option value="images/chikankari-set.jpg">Chikankari Set Photo</option>
+              <option value="images/party-velvet.jpg">Party Velvet Photo</option>
+              <option value="images/champagne-organza.jpg">Champagne Organza Photo</option>
+              <option value="images/plus-size-plum.jpg">Plus Size Plum Photo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ap-image-custom" class="field__label">Or Paste Custom Image URL / Upload</label>
+            <div class="cms-img-upload-row" style="align-items:center;">
+              <img id="ap-image-preview" src="images/daily-cotton.jpg" alt="Product preview" style="width:44px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0;" />
+              <input type="text" id="ap-image-custom" class="field__input" placeholder="https://... or upload" style="flex:1;" />
+              <input type="file" id="ap-image-file" accept="image/*" style="font-size:0.75rem;max-width:150px;" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ap-price" class="field__label">Selling Price (&#8377;) *</label>
+            <input type="number" id="ap-price" class="field__input" min="100" />
+          </div>
+          <div class="field">
+            <label for="ap-mrp" class="field__label">Cut Price / MRP (&#8377;) *</label>
+            <input type="number" id="ap-mrp" class="field__input" min="100" />
+          </div>
+          <div class="field">
+            <label for="ap-fabric" class="field__label">Fabric *</label>
+            <input type="text" id="ap-fabric" class="field__input" placeholder="100% Pure Cotton" />
+          </div>
+          <div class="field">
+            <label for="ap-colour" class="field__label">Colour *</label>
+            <input type="text" id="ap-colour" class="field__input" placeholder="Deep Maroon" />
+          </div>
+          <div class="field">
+            <label for="ap-stock" class="field__label">Stock Qty *</label>
+            <input type="number" id="ap-stock" class="field__input" min="0" value="15" />
+          </div>
+          <div class="field">
+            <label for="ap-badge" class="field__label">Badge</label>
+            <input type="text" id="ap-badge" class="field__input" placeholder="New / Bestseller" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <span class="field__label">Available Sizes</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;" id="ap-sizes-wrap">
+            <label class="filter-check"><input type="checkbox" value="S" checked /><span>S</span></label>
+            <label class="filter-check"><input type="checkbox" value="M" checked /><span>M</span></label>
+            <label class="filter-check"><input type="checkbox" value="L" checked /><span>L</span></label>
+            <label class="filter-check"><input type="checkbox" value="XL" checked /><span>XL</span></label>
+            <label class="filter-check"><input type="checkbox" value="XXL" checked /><span>XXL</span></label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn--outline" id="ap-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dispatch & Add Courier Tracking Modal -->
+  <div class="sitara-modal" id="admin-ship-modal" role="dialog" aria-modal="true" aria-labelledby="ship-modal-title" hidden>
+    <div class="sitara-modal__dialog" style="max-width:460px;">
+      <div class="sitara-modal__head">
+        <h2 class="sitara-modal__title" id="ship-modal-title">Add Courier &amp; Tracking ID</h2>
+        <button type="button" class="filters-drawer__close" id="ship-close-btn" aria-label="Close shipping modal">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <p id="ship-order-meta" style="margin:0 0 14px;font-size:0.85rem;color:var(--maroon);font-weight:500;"></p>
+      <form id="admin-ship-form" novalidate>
+        <input type="hidden" id="ship-order-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="ship-courier" class="field__label">Courier Partner *</label>
+            <select id="ship-courier" class="field__select">
+              <option value="BlueDart Express">BlueDart Express</option>
+              <option value="Delhivery Air">Delhivery Air</option>
+              <option value="DTDC Courier">DTDC Courier</option>
+              <option value="Xpressbees">Xpressbees</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ship-awb" class="field__label">Tracking ID / AWB Number *</label>
+            <input type="text" id="ship-awb" class="field__input" placeholder="BD749201843IN" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+          <button type="button" class="btn btn--outline" id="ship-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Ship &amp; Send Tracking Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Invoice / Shipping Label Modal -->
+  <div class="sitara-modal" id="admin-print-modal" role="dialog" aria-modal="true" aria-labelledby="print-modal-title" hidden>
+    <div class="sitara-modal__dialog" style="max-width:640px;">
+      <div class="sitara-modal__head no-print">
+        <h2 class="sitara-modal__title" id="print-modal-title">Print Preview</h2>
+        <button type="button" class="filters-drawer__close" id="print-close-btn" aria-label="Close print preview">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div id="admin-print-content"></div>
+      <div class="no-print" style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn--outline" id="print-cancel-btn">Close</button>
+        <button type="button" class="btn btn--primary" id="print-now-btn">Print Document</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sitara-toast" id="sitara-toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

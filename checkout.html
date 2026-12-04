@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5a1824" />
+  <meta name="robots" content="noindex" />
+  <title>Sitara — Checkout (Address, Delivery &amp; Payment)</title>
+  <meta name="description" content="Complete your Sitara kurti order with 3-step checkout: Address with pincode autofill, Delivery speed, and UPI, Card, Net Banking, or COD payment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-chrome" id="site-chrome">
+    <section class="offer-slider" id="offer-slider" aria-roledescription="carousel" aria-label="Promotional offers">
+      <div class="offer-slider__inner">
+        <button type="button" class="offer-slider__arrow offer-slider__arrow--prev" id="offer-prev" aria-label="Previous offer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+
+        <div class="offer-slider__viewport">
+          <div class="offer-slider__track" id="offer-track" aria-live="polite">
+            <div class="offer-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <span class="offer-slide__tag">Limited Time</span>
+              <span class="offer-slide__text">Flat 20% off on 3-Piece Kurti Sets</span>
+              <a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" class="offer-slide__cta">Shop Now</a>
+            </div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+              <span class="offer-slide__tag">Pan-India</span>
+              <span class="offer-slide__text">Free shipping across India above &#8377;999</span>
+              <a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" class="offer-slide__cta">Explore</a>
+            </div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+              <span class="offer-slide__tag">Festive Sale</span>
+              <span class="offer-slide__text">Festive Sale &mdash; Up to 30% off Party Kurtis</span>
+              <a href="category.html?category=Party%20%2F%20Festive%20Wear" class="offer-slide__cta">View Edit</a>
+            </div>
+            <div class="offer-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+              <span class="offer-slide__tag">Inclusive Sizing</span>
+              <span class="offer-slide__text">Sizes S to XXL in Breathable Mulmul &amp; Cotton</span>
+              <a href="category.html?category=Plus%20Size%20Kurtis" class="offer-slide__cta">Discover</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="offer-slider__arrow offer-slider__arrow--next" id="offer-next" aria-label="Next offer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      <div class="offer-slider__dots" role="tablist" aria-label="Choose offer slide">
+        <button type="button" class="offer-dot is-active" role="tab" aria-selected="true" aria-label="Show offer 1" data-slide="0"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 2" data-slide="1"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 3" data-slide="2"></button>
+        <button type="button" class="offer-dot" role="tab" aria-selected="false" aria-label="Show offer 4" data-slide="3"></button>
+      </div>
+    </section>
+
+    <div class="main-header">
+      <div class="main-header__container">
+        <div class="header-search" id="header-search">
+          <form class="search-form" role="search" id="search-form" autocomplete="off">
+            <span class="search-form__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+            </span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-form__input"
+              placeholder="Search kurtis, fabrics, colours..."
+              aria-label="Search kurtis"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+              aria-expanded="false"
+            />
+            <button type="button" id="search-clear" class="search-form__clear" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+            </button>
+          </form>
+          <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Kurti suggestions" hidden></div>
+        </div>
+
+        <div class="header-logo">
+          <a href="index.html" class="brand-mark" aria-label="Sitara Home">
+            <svg class="brand-mark__star" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.35 9.65L22 12L14.35 14.35L12 22L9.65 14.35L2 12L9.65 9.65L12 2Z" />
+            </svg>
+            <span class="brand-mark__text">Sitara</span>
+          </a>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="action-btn" id="account-btn" aria-label="Account" title="Account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+            <span class="action-btn__label">Account</span>
+          </button>
+
+          <button type="button" class="action-btn" id="wishlist-btn" aria-label="Wishlist" title="Wishlist">
+            <span class="action-btn__icon-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.4l-1.35-1.22C5.4 14.42 2 11.34 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.84-3.4 6.92-8.65 11.69L12 20.4z" />
+              </svg>
+              <span class="count-badge count-badge--gold" id="wishlist-badge" hidden>0</span>
+            </span>
+            <span class="action-btn__label">Wishlist</span>
+          </button>
+
+          <button type="button" class="action-btn action-btn--cart" id="cart-btn" aria-label="Shopping cart, 0 items" title="Cart">
+            <span class="action-btn__icon-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+              <span class="count-badge" id="cart-badge">0</span>
+            </span>
+            <span class="action-btn__label">Cart</span>
+          </button>
+
+          <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle category menu" aria-controls="category-nav" aria-expanded="false">
+            <svg class="hamburger-btn__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="hamburger-btn__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="category-nav" id="category-nav" aria-label="Kurti categories">
+      <div class="category-nav__container">
+        <ul class="category-list" id="category-list">
+          <li class="category-list__item"><a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis" class="category-link">Daily / Casual Wear Kurtis</a></li>
+          <li class="category-list__item"><a href="category.html?category=Anarkali%20%26%20A-line%20Kurtis" class="category-link">Anarkali &amp; A-line Kurtis</a></li>
+          <li class="category-list__item"><a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" class="category-link">Kurti Sets</a></li>
+          <li class="category-list__item"><a href="category.html?category=Party%20%2F%20Festive%20Wear" class="category-link category-link--accent">Party / Festive Wear</a></li>
+          <li class="category-list__item"><a href="category.html?category=Plus%20Size%20Kurtis" class="category-link">Plus Size Kurtis</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="site-main">
+    <div class="pdp-breadcrumb-bar">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="cart.html">Shopping Bag</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span>Checkout</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="checkout-main">
+      <div class="container">
+        <!-- Empty Bag Guard -->
+        <div class="cart-empty" id="checkout-empty" hidden>
+          <h1 class="cart-empty__title">Your bag is empty</h1>
+          <p class="cart-empty__text">
+            Add at least one Sitara kurti to proceed through checkout, or load a sample kurti set to preview the flow.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a href="category.html" class="btn btn--primary">Browse Kurtis</a>
+            <button type="button" class="btn btn--outline" id="load-sample-btn">Load Sample Kurti Set</button>
+          </div>
+        </div>
+
+        <div id="checkout-active">
+          <!-- 3-Step Indicator -->
+          <div class="checkout-stepper" role="tablist" aria-label="Checkout steps">
+            <button type="button" class="step-pill is-active" id="stepper-1" data-step="1">
+              <span class="step-pill__num">1</span>
+              <span>Address</span>
+            </button>
+            <button type="button" class="step-pill" id="stepper-2" data-step="2" disabled>
+              <span class="step-pill__num">2</span>
+              <span>Delivery</span>
+            </button>
+            <button type="button" class="step-pill" id="stepper-3" data-step="3" disabled>
+              <span class="step-pill__num">3</span>
+              <span>Payment</span>
+            </button>
+          </div>
+
+          <div class="checkout-layout">
+            <!-- Left: Active Checkout Step -->
+            <div>
+              <!-- STEP 1: Account / Guest + Address Form -->
+              <section class="checkout-panel" id="step-panel-1" aria-labelledby="step1-title">
+                <h1 class="checkout-panel__title" id="step1-title">Contact &amp; Shipping Address</h1>
+                <p class="checkout-panel__sub">Checkout as a guest or verify quickly with Mobile OTP.</p>
+
+                <!-- Guest or Mobile OTP Login -->
+                <div class="auth-box">
+                  <div class="auth-tabs" role="tablist" aria-label="Checkout mode">
+                    <button type="button" class="auth-tab is-active" id="mode-guest" data-mode="guest">
+                      Guest Checkout
+                    </button>
+                    <button type="button" class="auth-tab" id="mode-otp" data-mode="otp">
+                      Login with Mobile OTP
+                    </button>
+                  </div>
+
+                  <div id="guest-fields">
+                    <div class="field">
+                      <label for="guest-email" class="field__label">Email for Order Receipt *</label>
+                      <input type="email" id="guest-email" class="field__input" placeholder="you@example.com" />
+                      <span class="field__error" id="err-guest-email"></span>
+                    </div>
+                  </div>
+
+                  <div id="otp-fields" hidden>
+                    <div class="otp-row">
+                      <div class="field">
+                        <label for="otp-mobile" class="field__label">10-Digit Mobile Number *</label>
+                        <input type="tel" id="otp-mobile" class="field__input" inputmode="numeric" maxlength="10" placeholder="9876543210" />
+                        <span class="field__error" id="err-otp-mobile"></span>
+                      </div>
+                      <button type="button" class="btn btn--outline" id="send-otp-btn" style="margin-top:22px;">
+                        Send OTP
+                      </button>
+                    </div>
+
+                    <div id="otp-verify-wrap" hidden style="margin-top:10px;">
+                      <div class="otp-row">
+                        <div class="field">
+                          <label for="otp-code" class="field__label">Enter 4-Digit OTP *</label>
+                          <input type="text" id="otp-code" class="field__input" inputmode="numeric" maxlength="4" placeholder="1234" />
+                          <span class="field__error" id="err-otp-code"></span>
+                        </div>
+                        <button type="button" class="btn btn--primary" id="verify-otp-btn" style="margin-top:22px;">
+                          Verify OTP
+                        </button>
+                      </div>
+                      <p class="otp-demo-hint">Demo OTP for preview: <strong>1234</strong></p>
+                    </div>
+
+                    <div id="otp-verified-badge" hidden style="margin-top:8px;">
+                      <span class="otp-verified-pill">&#10003; Mobile verified &amp; saved details autofilled</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Address Form -->
+                <form id="address-form" novalidate>
+                  <div class="form-grid form-grid--2">
+                    <div class="field">
+                      <label for="addr-name" class="field__label">Full Name *</label>
+                      <input type="text" id="addr-name" class="field__input" placeholder="Ananya Sharma" />
+                      <span class="field__error" id="err-addr-name"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="addr-phone" class="field__label">Phone Number *</label>
+                      <input type="tel" id="addr-phone" class="field__input" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" />
+                      <span class="field__error" id="err-addr-phone"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="addr-pincode" class="field__label">Pincode (6 digits) *</label>
+                      <input type="text" id="addr-pincode" class="field__input" inputmode="numeric" maxlength="6" placeholder="e.g. 400001" />
+                      <span class="field__hint" id="hint-pincode" hidden></span>
+                      <span class="field__error" id="err-addr-pincode"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="addr-city" class="field__label">City / District *</label>
+                      <input type="text" id="addr-city" class="field__input" placeholder="Autofills from pincode" />
+                      <span class="field__error" id="err-addr-city"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="addr-state" class="field__label">State *</label>
+                      <input type="text" id="addr-state" class="field__input" placeholder="Autofills from pincode" />
+                      <span class="field__error" id="err-addr-state"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="addr-landmark" class="field__label">Landmark (Optional)</label>
+                      <input type="text" id="addr-landmark" class="field__input" placeholder="Near Metro / Temple" />
+                      <span class="field__error"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-grid" style="margin-top:4px;">
+                    <div class="field">
+                      <label for="addr-line1" class="field__label">Flat / House No., Building, Street *</label>
+                      <input type="text" id="addr-line1" class="field__input" placeholder="Flat 402, Lotus Residency, MG Road" />
+                      <span class="field__error" id="err-addr-line1"></span>
+                    </div>
+
+                    <div class="field">
+                      <span class="field__label">Address Type</span>
+                      <div class="address-type-row">
+                        <button type="button" class="addr-type-btn is-active" data-type="Home">Home</button>
+                        <button type="button" class="addr-type-btn" data-type="Work">Work</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="checkout-nav-btns">
+                    <a href="cart.html" class="btn btn--outline">&larr; Back to Cart</a>
+                    <button type="submit" class="btn btn--primary">Continue to Delivery &rarr;</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- STEP 2: Delivery -->
+              <section class="checkout-panel" id="step-panel-2" aria-labelledby="step2-title" hidden>
+                <h2 class="checkout-panel__title" id="step2-title">Choose Delivery Speed</h2>
+                <p class="checkout-panel__sub">Select your preferred shipping speed for India.</p>
+
+                <div class="address-recap" id="step2-address-recap"></div>
+
+                <div class="choice-list" id="delivery-options">
+                  <div class="choice-card is-selected" data-delivery="standard">
+                    <label class="choice-card__head">
+                      <input type="radio" name="delivery-method" value="standard" checked />
+                      <div class="choice-card__main">
+                        <div class="choice-card__title-row">
+                          <span>Standard Pan-India Delivery</span>
+                          <span id="std-delivery-price">FREE</span>
+                        </div>
+                        <p class="choice-card__desc" id="std-delivery-eta">
+                          Delivered in 3&ndash;5 business days &bull; Free above &#8377;999
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="choice-card" data-delivery="express">
+                    <label class="choice-card__head">
+                      <input type="radio" name="delivery-method" value="express" />
+                      <div class="choice-card__main">
+                        <div class="choice-card__title-row">
+                          <span>Express Air Dispatch</span>
+                          <span>&#8377;149</span>
+                        </div>
+                        <p class="choice-card__desc" id="exp-delivery-eta">
+                          Priority courier &bull; Delivered in 1&ndash;2 business days
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="checkout-nav-btns">
+                  <button type="button" class="btn btn--outline" id="back-to-1">&larr; Edit Address</button>
+                  <button type="button" class="btn btn--primary" id="go-to-3">Continue to Payment &rarr;</button>
+                </div>
+              </section>
+
+              <!-- STEP 3: Payment -->
+              <section class="checkout-panel" id="step-panel-3" aria-labelledby="step3-title" hidden>
+                <h2 class="checkout-panel__title" id="step3-title">Payment Method</h2>
+                <p class="checkout-panel__sub">100% secure Indian payments via UPI, Cards, Net Banking, or COD.</p>
+
+                <form id="payment-form" novalidate>
+                  <div class="choice-list" id="payment-options">
+                    <!-- UPI -->
+                    <div class="choice-card is-selected" data-pay="upi">
+                      <label class="choice-card__head">
+                        <input type="radio" name="payment-method" value="upi" checked />
+                        <div class="choice-card__main">
+                          <div class="choice-card__title-row">
+                            <span>UPI (GPay, PhonePe, Paytm, BHIM)</span>
+                            <span>Instant</span>
+                          </div>
+                          <p class="choice-card__desc">Zero convenience fee</p>
+                        </div>
+                      </label>
+                      <div class="choice-card__body" id="pay-body-upi">
+                        <div class="field">
+                          <label for="upi-id" class="field__label">Enter UPI ID *</label>
+                          <input type="text" id="upi-id" class="field__input" placeholder="name@okaxis or 9876543210@upi" />
+                          <span class="field__error" id="err-upi-id"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Cards -->
+                    <div class="choice-card" data-pay="card">
+                      <label class="choice-card__head">
+                        <input type="radio" name="payment-method" value="card" />
+                        <div class="choice-card__main">
+                          <div class="choice-card__title-row">
+                            <span>Credit / Debit Card</span>
+                            <span>Visa / Mastercard / RuPay</span>
+                          </div>
+                          <p class="choice-card__desc">256-bit encrypted checkout</p>
+                        </div>
+                      </label>
+                      <div class="choice-card__body" id="pay-body-card" hidden>
+                        <div class="form-grid form-grid--2">
+                          <div class="field" style="grid-column: 1 / -1;">
+                            <label for="card-number" class="field__label">Card Number *</label>
+                            <input type="text" id="card-number" class="field__input" inputmode="numeric" maxlength="19" placeholder="4532 1100 8821 9044" />
+                            <span class="field__error" id="err-card-number"></span>
+                          </div>
+                          <div class="field">
+                            <label for="card-expiry" class="field__label">Expiry (MM/YY) *</label>
+                            <input type="text" id="card-expiry" class="field__input" inputmode="numeric" maxlength="5" placeholder="08/29" />
+                            <span class="field__error" id="err-card-expiry"></span>
+                          </div>
+                          <div class="field">
+                            <label for="card-cvv" class="field__label">CVV *</label>
+                            <input type="password" id="card-cvv" class="field__input" inputmode="numeric" maxlength="4" placeholder="123" />
+                            <span class="field__error" id="err-card-cvv"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Net Banking -->
+                    <div class="choice-card" data-pay="netbanking">
+                      <label class="choice-card__head">
+                        <input type="radio" name="payment-method" value="netbanking" />
+                        <div class="choice-card__main">
+                          <div class="choice-card__title-row">
+                            <span>Net Banking</span>
+                            <span>All Major Indian Banks</span>
+                          </div>
+                          <p class="choice-card__desc">HDFC, ICICI, SBI, Axis, Kotak &amp; more</p>
+                        </div>
+                      </label>
+                      <div class="choice-card__body" id="pay-body-netbanking" hidden>
+                        <div class="field">
+                          <label for="bank-select" class="field__label">Select Your Bank *</label>
+                          <select id="bank-select" class="field__select">
+                            <option value="">-- Choose a bank --</option>
+                            <option value="HDFC Bank">HDFC Bank</option>
+                            <option value="ICICI Bank">ICICI Bank</option>
+                            <option value="State Bank of India">State Bank of India (SBI)</option>
+                            <option value="Axis Bank">Axis Bank</option>
+                            <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                          </select>
+                          <span class="field__error" id="err-bank-select"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Cash on Delivery -->
+                    <div class="choice-card" data-pay="cod">
+                      <label class="choice-card__head">
+                        <input type="radio" name="payment-method" value="cod" />
+                        <div class="choice-card__main">
+                          <div class="choice-card__title-row">
+                            <span>Cash on Delivery (COD)</span>
+                            <span>Pay at Doorstep</span>
+                          </div>
+                          <p class="choice-card__desc">Pay via cash or UPI scan upon delivery</p>
+                        </div>
+                      </label>
+                      <div class="choice-card__body" id="pay-body-cod" hidden>
+                        <p class="choice-card__desc" style="margin:0;color:var(--maroon);">
+                          Cash on Delivery is available for your address. Please keep exact change or a UPI app handy at delivery.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="checkout-nav-btns">
+                    <button type="button" class="btn btn--outline" id="back-to-2">&larr; Back to Delivery</button>
+                    <button type="submit" class="btn btn--primary" id="place-order-btn">
+                      Place Order
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </div>
+
+            <!-- Right: Sticky Order Summary -->
+            <aside class="summary-card" aria-label="Order summary">
+              <h2 class="summary-card__title">Order Summary</h2>
+              <div class="checkout-items-mini" id="checkout-items-mini"></div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="co-subtotal">&#8377;0</span>
+                </div>
+                <div class="summary-row summary-row--discount">
+                  <span id="co-discount-label">Coupon Discount</span>
+                  <span id="co-discount">&#8377;0</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery</span>
+                  <span id="co-shipping">FREE</span>
+                </div>
+                <div class="summary-row summary-row--total">
+                  <span>Total Payable</span>
+                  <span id="co-total">&#8377;0</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid footer-grid--4">
+        <div>
+          <a href="index.html" class="footer-brand" aria-label="Sitara Home"><svg class="brand-mark__star" viewBox="0 0 24 24"><path d="M12 2L14.35 9.65L22 12L14.35 14.35L12 22L9.65 14.35L2 12L9.65 9.65L12 2Z" /></svg><span class="brand-mark__text">Sitara</span></a>
+          <p class="footer-brand__copy">Modern Indian kurtis woven in breathable natural fabrics, celebrating craft, colour, and everyday confidence in sizes S to XXL.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" /></svg></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 16.5L11 11m0 0a2.5 2.5 0 1 1 4.5 1.5c0 1.8-1.3 2.5-2.5 2.5-.8 0-1.5-.4-1.8-.9" /></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social__link" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3" /><polygon points="10,9 16,12 10,15" /></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Categories</h3>
+          <ul class="footer-links">
+            <li><a href="category.html?category=Daily%20%2F%20Casual%20Wear%20Kurtis">Daily / Casual Wear Kurtis</a></li>
+            <li><a href="category.html?category=Anarkali%20%26%20A-line%20Kurtis">Anarkali &amp; A-line Kurtis</a></li>
+            <li><a href="category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)">Kurti Sets (Kurti + Pant + Dupatta)</a></li>
+            <li><a href="category.html?category=Party%20%2F%20Festive%20Wear">Party / Festive Wear</a></li>
+            <li><a href="category.html?category=Plus%20Size%20Kurtis">Plus Size Kurtis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="admin.html">Store Admin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col__title">Policies</h3>
+          <ul class="footer-links">
+            <li><a href="shipping-policy.html">Shipping Policy</a></li>
+            <li><a href="return-policy.html">Return &amp; Refund Policy</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sitara Ethnic Wear India. All rights reserved.</span>
+        <div class="footer-payments" aria-label="Accepted payment methods"><span class="pay-badge">UPI</span><span class="pay-badge">VISA</span><span class="pay-badge">Mastercard</span><span class="pay-badge">RuPay</span><span class="pay-badge">Net Banking</span><span class="pay-badge">COD</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sitara-toast" id="sitara-toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
