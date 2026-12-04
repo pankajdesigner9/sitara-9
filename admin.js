@@ -29,11 +29,15 @@
     runLifecycleAutomations
   } = store;
 
-  const ADMIN_AUTH_KEY = "sitara_admin_auth_v1";
+  const ADMIN_AUTH_KEY = "sitara_admin_auth_v2";
   const ADMIN_SESSION_KEY = "sitara_admin_logged_in_v1";
+  const ADMIN_SESSION_USER_KEY = "sitara_admin_user_v1";
   const ADMIN_PRODUCTS_KEY = "sitara_admin_products_v1";
   const ADMIN_COUPONS_KEY = "sitara_admin_coupons_v1";
   const ADMIN_BANNERS_KEY = "sitara_admin_banners_v1";
+
+  const DEFAULT_USER_HASH = "aad04422e9ebdb9faa10fe0b63531ab1b43aca13e51e4ce1fc5bcb40cd784fb4";
+  const DEFAULT_PASS_HASH = "eec6116b46523a1397582444d81efeb556fa369615f78f95ad1095f50ae58eb6";
 
   const DEFAULT_BANNERS = [
     { tag: "Limited Time", text: "Flat 20% off on 3-Piece Kurti Sets", cta: "Shop Now", href: "category.html?category=Kurti%20Sets%20(Kurti%20%2B%20Pant%20%2B%20Dupatta)" },
@@ -45,17 +49,35 @@
   // =========================================================
   // 0. Single-Login Authentication Gate
   // =========================================================
-  function getAdminCredentials() {
+  async function sha256Hex(text) {
+    const data = new TextEncoder().encode(text);
+    const buf = await window.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function getStoredAuthOverrides() {
     try {
       const raw = window.localStorage.getItem(ADMIN_AUTH_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.username && parsed.password) return parsed;
+        if (parsed && parsed.userHash && parsed.passHash) return parsed;
       }
     } catch {
-      // Fallback
+      // Fallback to default salted hashes
     }
-    return { username: "admin", password: "sitara@2026" };
+    return null;
+  }
+
+  async function verifyAdminLogin(username, password) {
+    const uHash = await sha256Hex(`sitara-u:${username}`);
+    const pHash = await sha256Hex(`sitara-p:${password}`);
+    const custom = getStoredAuthOverrides();
+    if (custom) {
+      return uHash === custom.userHash && pHash === custom.passHash;
+    }
+    return uHash === DEFAULT_USER_HASH && pHash === DEFAULT_PASS_HASH;
   }
 
   function isLoggedIn() {
@@ -66,10 +88,15 @@
     }
   }
 
-  function setLoggedIn(val) {
+  function setLoggedIn(val, username = "") {
     try {
-      if (val) window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-      else window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      if (val) {
+        window.sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        if (username) window.sessionStorage.setItem(ADMIN_SESSION_USER_KEY, username);
+      } else {
+        window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        window.sessionStorage.removeItem(ADMIN_SESSION_USER_KEY);
+      }
     } catch {
       // Ignore storage error
     }
@@ -93,18 +120,26 @@
     }
   }
 
-  loginForm.addEventListener("submit", (e) => {
+  loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const creds = getAdminCredentials();
     const u = loginUserInp.value.trim();
     const p = loginPassInp.value;
-    if (u === creds.username && p === creds.password) {
-      loginErrorEl.textContent = "";
-      setLoggedIn(true);
-      syncAuthView();
-      showToast("Welcome to Sitara Master Admin");
-    } else {
-      loginErrorEl.textContent = "Invalid username or password.";
+    if (!u || !p) {
+      loginErrorEl.textContent = "Please enter both username and password.";
+      return;
+    }
+    try {
+      const ok = await verifyAdminLogin(u, p);
+      if (ok) {
+        loginErrorEl.textContent = "";
+        setLoggedIn(true, u);
+        syncAuthView();
+        showToast("Welcome to Sitara Master Admin");
+      } else {
+        loginErrorEl.textContent = "Invalid username or password.";
+      }
+    } catch {
+      loginErrorEl.textContent = "Unable to verify login in this browser context.";
     }
   });
 
@@ -1536,10 +1571,16 @@
     // =========================================================
     const credUserInp = document.getElementById("cred-user");
     const credPassInp = document.getElementById("cred-pass");
-    const creds = getAdminCredentials();
-    credUserInp.value = creds.username;
+    const customCreds = getStoredAuthOverrides();
+    let sessionUser = "";
+    try {
+      sessionUser = window.sessionStorage.getItem(ADMIN_SESSION_USER_KEY) || "";
+    } catch {
+      // Ignore storage error
+    }
+    credUserInp.value = (customCreds && customCreds.username) || sessionUser || "";
 
-    document.getElementById("admin-creds-form").addEventListener("submit", (e) => {
+    document.getElementById("admin-creds-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const u = credUserInp.value.trim();
       const p = credPassInp.value;
@@ -1548,9 +1589,13 @@
         return;
       }
       try {
-        window.localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ username: u, password: p }));
+        const userHash = await sha256Hex(`sitara-u:${u}`);
+        const passHash = await sha256Hex(`sitara-p:${p}`);
+        window.localStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ username: u, userHash, passHash }));
+        window.sessionStorage.setItem(ADMIN_SESSION_USER_KEY, u);
       } catch {
-        // Ignore
+        showToast("Could not save new credentials.");
+        return;
       }
       credPassInp.value = "";
       showToast("Admin username & password updated!");
