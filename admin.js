@@ -104,7 +104,7 @@
       syncAuthView();
       showToast("Welcome to Sitara Master Admin");
     } else {
-      loginErrorEl.textContent = "Invalid username or password. Default is admin / sitara@2026.";
+      loginErrorEl.textContent = "Invalid username or password.";
     }
   });
 
